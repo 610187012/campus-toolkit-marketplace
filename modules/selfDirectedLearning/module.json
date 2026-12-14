@@ -14,8 +14,8 @@
   "author": {
     "author": "takan003",
     "authorUrl": "https://github.com/takan003",
-    "version": "0.0.150",
-    "releasedAt": "2026-11-11"
+    "version": "0.0.151",
+    "releasedAt": "2026-12-04"
   },
   "provides": { "student": true, "parent": true, "staff": true, "admin": true },
   "managerPermissions": [
@@ -69,6 +69,14 @@
   ],
   "hooks": ["announcements", "calendar"],
   "changelog": [
+    {
+      "version": "0.0.151",
+      "releasedAt": "2026-12-04",
+      "notes": [
+        "Canva 授權 cookie 金鑰改由模組專屬 CANVA_CLIENT_SECRET 派生，不再讀取宿主 SESSION_SECRET；沙箱啟用後仍可運作。",
+        "既有 Canva 授權會失效一次，重新操作即可。"
+      ]
+    },
     {
       "version": "0.0.150",
       "releasedAt": "2026-11-11",

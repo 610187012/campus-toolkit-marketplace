@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-11T02:35:58.029Z",
+  "generatedAt": "2026-12-14T15:22:47.154Z",
   "marketplaceVersion": "1.0.0",
   "modules": [
     {
@@ -31,12 +31,12 @@
       "id": "selfDirectedLearning",
       "name": "自主學習計畫",
       "description": "108 課綱自主學習計畫：從草稿、送審、審核到成果反思的完整流程。\n\n【學生端】\n• 學期中可隨時建立、編輯草稿；草稿匣與文件匣容量由學校設定（預設各 20 份）。\n• 可將草稿、審核中或退回的計畫提升為正式；自主提升可多份，學校審核通過每學期 1 份。\n• 填寫主題、18 學群或自訂、指導老師、學習目標與逐週安排；支援富文本、自動帶入彈性學習日期節次、場地選擇、複製上一週與 A4 列印。\n• 送審期間內送出審核；每學期僅能送審 1 份（可重送同一份），可抽回修改。\n• 正式計畫可逐週填寫執行成果與學習反思；學校通過者受成果截止時間限制，自主提升者不受限。\n• 文件匣、草稿匣與垃圾桶；垃圾桶超過 30 天自動永久刪除。\n\n【審核與檢視】\n• 審核人員僅看到送審中計畫，可逐週與整體填寫審查意見（富文本、常用語），並通過或退回。\n• 兼導師可瀏覽全班計畫；家長可檢視子女計畫與逐週意見。\n\n【管理端】\n• 功能總開關、送審起訖、審核起訖、週數形式、下限週數、彈性節次、開放場域與審核名單。\n• 文件匣／草稿匣容量、就學期間最低通過份數、成果撰寫截止時間（僅學校通過計畫）。\n• 儲存設定可同步系統公告與行事曆；審核佇列支援收合卡片、10/20/50/100 筆分頁與省流 count 顯示。",
-      "version": "0.0.150",
-      "latestVersion": "0.0.150",
+      "version": "0.0.151",
+      "latestVersion": "0.0.151",
       "minHostVersion": "0.632",
       "repoUrl": "https://github.com/takan003/selfDirectedLearning",
-      "downloadUrl": "https://raw.githubusercontent.com/takan003/campus-toolkit-marketplace/main/releases/selfDirectedLearning-0.0.150.zip",
-      "checksumSha256": "8c59683a80a6fdbcbdce4fd620a572b770892f21c30f0d6f3275897a1bd404cd",
+      "downloadUrl": "https://raw.githubusercontent.com/takan003/campus-toolkit-marketplace/main/releases/selfDirectedLearning-0.0.151.zip",
+      "checksumSha256": "e8f4e636c3b5b3ba47ff5ee17977d6a77b4ec4267c44794090abb94f16433f57",
       "category": "academics",
       "tags": [
         "self-directed-learning",
@@ -45,10 +45,11 @@
         "print"
       ],
       "releaseNotes": [
-        "module.json 新增選填 marketName（市集卡片名稱可與功能入口 label 分開）；目前與 label 相同，市集顯示不變。"
+        "Canva 授權 cookie 金鑰改由模組專屬 CANVA_CLIENT_SECRET 派生，不再讀取宿主 SESSION_SECRET；沙箱啟用後仍可運作。",
+        "既有 Canva 授權會失效一次，重新操作即可。"
       ],
       "status": "official",
-      "signature": "DWFUjnobtFdHw1E1G0mOvsVCWTCkV1LyV9CQGTFUAe62+oU45X0GUum9KMBPWLSitIQO08CGv3gfZy/GWbYVAQ==",
+      "signature": "KpUJDkjGkHK+PEpD1aE4m7x2Pm+V1k4yLTyyVkG7dY68clbQQqszpR1HGmv+bbWck7l1ua6/ZJBeqxNzSThKDA==",
       "publicKey": "MCowBQYDK2VwAyEA/bIHYBb7hUie/fguMoXJ2vltikMkN+CPIyVZ5UbCwHE="
     },
     {
