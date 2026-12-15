@@ -1,0 +1,88 @@
+name: 模組投稿／邀請申請
+description: 申請投稿功能模組到市集（公開招募＋邀請審核）
+title: "[模組投稿申請] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        本表單用於公開招募模組作者：任何人都可以送出申請。送出申請不代表一定受邀；維護者審核後會決定是否邀請，取得邀請後才可送出投稿 PR。未取得邀請直接送出的 PR 會被關閉。
+  - type: input
+    id: module-name
+    attributes:
+      label: 模組名稱
+      placeholder: 社團報名
+    validations:
+      required: true
+  - type: input
+    id: module-value
+    attributes:
+      label: 模組代碼（module.json 的 value）
+      placeholder: clubRegistration
+    validations:
+      required: true
+  - type: textarea
+    id: purpose
+    attributes:
+      label: 模組用途與目標使用者
+      description: 這個模組解決什麼問題、提供哪些身分使用（學生／家長／教職員／管理員）。
+    validations:
+      required: true
+  - type: input
+    id: repo
+    attributes:
+      label: 模組原始碼 repo
+      placeholder: https://github.com/你的帳號/你的模組
+    validations:
+      required: true
+  - type: input
+    id: maintainer
+    attributes:
+      label: 作者／維護者 GitHub 帳號
+      placeholder: your-account
+    validations:
+      required: true
+  - type: textarea
+    id: data-collections
+    attributes:
+      label: 預計使用的資料集合（dataCollections）
+      description: 請列出會讀寫的集合名稱；第三方模組請使用 value_ 前綴。名冊與學生個資只能唯讀。
+      placeholder: clubRegistration_events、clubRegistration_signups
+    validations:
+      required: true
+  - type: dropdown
+    id: hooks
+    attributes:
+      label: 是否使用公告／行事曆掛勾
+      options:
+        - 無
+        - 公告（announcements）
+        - 行事曆（calendar）
+        - 兩者都有
+    validations:
+      required: true
+  - type: textarea
+    id: external-services
+    attributes:
+      label: 外部服務／網路請求
+      description: 請列出所有外部連線、用途與是否傳送個資；沒有請填「無」。
+      placeholder: 無
+    validations:
+      required: true
+  - type: input
+    id: license
+    attributes:
+      label: 授權
+      placeholder: MIT
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: 確認事項
+      options:
+        - label: 我了解送出申請不代表一定受邀；未取得邀請直接送出的 PR 會被關閉。
+          required: true
+        - label: 我了解投稿 PR 只能送 experimental，審核通過且由維護者升級後才可能成為 reviewed。
+          required: true
+        - label: 我了解作者簽章須由本人用自己的私鑰產生，私鑰不可提交、不可提供給維護者。
+          required: true
