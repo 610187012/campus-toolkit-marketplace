@@ -26,6 +26,7 @@ The host app reads the marketplace index and installs modules from the listed do
 - [功能模組開發指南（人類作者＋AI Agent）](./功能模組開發指南.md) — 從零開始的準備步驟、完整契約、AI 規則與可直接複製的 `AGENTS.md` 範例
 - [模組開發與發布指南（精簡版）](./模組開發與發布指南.md) — module developers start here; full guide: `takan003/campus-toolkit` → `docs/選用功能模組開發者指南.md`
 - [模組投稿與審核流程（B+，邀請制）](./docs/投稿與審核流程.md)
+- [公開邀請前就緒檢查](https://github.com/takan003/campus-toolkit/blob/main/docs/%E5%85%AC%E9%96%8B%E9%82%80%E8%AB%8B%E5%89%8D%E5%B0%B1%E7%B7%92%E6%AA%A2%E6%9F%A5.md) — 公開邀請外部作者前的 P0／P1 待辦
 - [外部模組市集架設規劃書](./MARKETPLACE-PLAN.md)
 - [主題市集規劃書](./主題市集規劃書.md)
 - [模組市集精進方案規劃書（V2）](./模組市集精進方案規劃書.md)
