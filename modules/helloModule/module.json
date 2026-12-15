@@ -1,0 +1,49 @@
+{
+  "value": "helloModule",
+  "label": "你好模組（模板）",
+  "marketName": "你好模組（模板）",
+  "kind": "optional",
+  "status": "building",
+  "description": "campus-toolkit 功能模組起始模板：示範管理頁、API 守門與主題 token。",
+  "href": "/admin/hello",
+  "contractVersion": 1,
+  "minHostVersion": "0.704",
+  "license": "MIT",
+  "repository": "https://github.com/your-account/campus-toolkit-module-template",
+  "keywords": ["template", "hello"],
+  "author": {
+    "author": "你的名字",
+    "authorUrl": "https://github.com/your-account",
+    "version": "0.1.0",
+    "releasedAt": "2026-12-03"
+  },
+  "provides": {
+    "student": false,
+    "parent": false,
+    "staff": false,
+    "admin": true
+  },
+  "routes": [
+    { "kind": "page", "path": "/admin/hello" },
+    { "kind": "api", "path": "/api/admin/hello" }
+  ],
+  "permission": {
+    "mode": "new",
+    "value": "helloModule",
+    "category": "校務資料"
+  },
+  "icon": "helloModule",
+  "rateLimits": [
+    { "key": "HELLO_MODULE_ADMIN", "limit": 60, "windowMs": 60000 }
+  ],
+  "auditActions": ["hello_module_message_sent"],
+  "dataCollections": [],
+  "hooks": [],
+  "changelog": [
+    {
+      "version": "0.1.0",
+      "releasedAt": "2026-12-03",
+      "notes": ["模板初始版本。"]
+    }
+  ]
+}

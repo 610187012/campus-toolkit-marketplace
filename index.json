@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T15:22:47.154Z",
+  "generatedAt": "2026-12-15T21:42:52.704Z",
   "marketplaceVersion": "1.0.0",
   "modules": [
     {
@@ -77,6 +77,26 @@
       "status": "official",
       "signature": "stuhPZLAaHxdfsFkS4h9YkN7kz78v2WwbNprOe65n1fqBQh802Wprcj26MxxjCwYyhSPMQB9P1NojWzWew0yDg==",
       "publicKey": "MCowBQYDK2VwAyEA/bIHYBb7hUie/fguMoXJ2vltikMkN+CPIyVZ5UbCwHE="
+    },
+    {
+      "id": "helloModule",
+      "name": "你好模組（模板）",
+      "description": "campus-toolkit 功能模組起始模板：示範管理頁、API 守門與主題 token。",
+      "status": "experimental",
+      "version": "0.1.0",
+      "latestVersion": "0.1.0",
+      "minHostVersion": "0.704",
+      "repoUrl": "https://github.com/your-account/campus-toolkit-module-template",
+      "downloadUrl": "https://raw.githubusercontent.com/takan003/campus-toolkit-marketplace/main/releases/helloModule-0.1.0.zip",
+      "checksumSha256": "e904b87b97e83e100c52e4f3d5c891a479962af1d40fff60f88607dd8fd7c569",
+      "category": "academics",
+      "tags": [
+        "template",
+        "hello"
+      ],
+      "releaseNotes": [
+        "模板初始版本。"
+      ]
     }
   ]
 }
