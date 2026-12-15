@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
-  - name: 模組投稿
+  - name: 模組投稿流程
     url: https://github.com/takan003/campus-toolkit-marketplace/blob/main/docs/%E6%8A%95%E7%A8%BF%E8%88%87%E5%AF%A9%E6%A0%B8%E6%B5%81%E7%A8%8B.md
-    about: 投稿流程、簽章與審核
+    about: 公開招募＋邀請審核：申請方式、投稿流程、簽章與審核
   - name: 安全性漏洞
     url: https://github.com/takan003/campus-toolkit-marketplace/security/advisories/new
     about: 請勿公開張貼漏洞細節

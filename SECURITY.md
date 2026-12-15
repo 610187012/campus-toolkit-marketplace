@@ -21,7 +21,7 @@
 - `releases/*.zip` 的 checksum 與 ed25519 簽章驗證
 - `keys.json` 作者公鑰信任清單與撤銷狀態
 - 下載來源主機檢查、路徑穿越、CI 狀態守門
-- 受邀投稿 PR 的 `experimental`／`reviewed`／`official` 狀態限制
+- 取得邀請之投稿 PR 的 `experimental`／`reviewed`／`official` 狀態限制
 
 ## 不在範圍
 
