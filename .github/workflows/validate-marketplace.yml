@@ -2,27 +2,8 @@ name: Validate marketplace index
 
 on:
   pull_request:
-    paths:
-      - "index.json"
-      - "site/index.json"
-      - "modules/**"
-      - "releases/**"
-      - "keys.json"
-      - "scripts/manage-keys.mjs"
-      - "scripts/lib/trusted-keys.mjs"
-      - "scripts/validate-marketplace-index.mjs"
-      - ".github/workflows/validate-marketplace.yml"
   push:
     branches: [ main ]
-    paths:
-      - "index.json"
-      - "site/index.json"
-      - "modules/**"
-      - "releases/**"
-      - "keys.json"
-      - "scripts/manage-keys.mjs"
-      - "scripts/lib/trusted-keys.mjs"
-      - "scripts/validate-marketplace-index.mjs"
 
 jobs:
   validate:
@@ -30,6 +11,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
 
       - name: Setup Node.js
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
@@ -45,11 +28,20 @@ jobs:
       - name: Release check tests
         run: node scripts/test-release-check.mjs
 
+      - name: Submission status tests
+        run: node scripts/test-submission-status.mjs
+
+      - name: Reviewed flow tests
+        run: node scripts/test-reviewed-flow.mjs
+
       - name: Fork PRs may only submit experimental
         if: github.event_name == 'pull_request'
         env:
           HEAD_REPO_FORK: ${{ github.event.pull_request.head.repo.fork }}
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: node scripts/check-submission-status.mjs
 
       - name: Validate index and releases
+        env:
+          SKIP_REMOTE_CHECK: ${{ github.event_name == 'pull_request' && '1' || '' }}
         run: node scripts/validate-marketplace-index.mjs

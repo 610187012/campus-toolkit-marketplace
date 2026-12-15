@@ -1,6 +1,6 @@
 {
   "name": "campus-toolkit-marketplace",
-  "version": "1.2.2",
+  "version": "1.2.3",
   "private": true,
   "description": "校園工具箱功能模組市集：模組索引、發布包與市集網站。",
   "license": "MIT",
@@ -24,7 +24,9 @@
     "publish:dry": "node scripts/publish-module.mjs --skip-commit",
     "publish:check": "node scripts/publish-module.mjs --dry-run",
     "submit": "node scripts/publish-module.mjs --skip-commit --status experimental",
+    "promote": "node scripts/promote-module.mjs",
     "validate": "node scripts/validate-marketplace-index.mjs",
+    "test": "node scripts/test-trusted-keys.mjs && node scripts/test-release-check.mjs && node scripts/test-submission-status.mjs && node scripts/test-reviewed-flow.mjs",
     "check:docs": "node scripts/check-site-docs.cjs",
     "keys": "node scripts/manage-keys.mjs",
     "keys:validate": "node scripts/manage-keys.mjs validate",
@@ -35,6 +37,8 @@
     "keys:affected": "node scripts/manage-keys.mjs affected",
     "keys:export-trust": "node scripts/manage-keys.mjs export-trust",
     "test:keys": "node scripts/test-trusted-keys.mjs",
-    "test:release-check": "node scripts/test-release-check.mjs"
+    "test:release-check": "node scripts/test-release-check.mjs",
+    "test:submission-status": "node scripts/test-submission-status.mjs",
+    "test:reviewed-flow": "node scripts/test-reviewed-flow.mjs"
   }
 }

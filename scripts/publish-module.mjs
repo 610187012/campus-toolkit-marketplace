@@ -118,18 +118,28 @@ function createZip(sourceDir, zipPath) {
   ], { cwd: sourceDir });
 }
 
+function envFlag(name) {
+  const value = process.env[name]?.trim().toLowerCase();
+  return value === "1" || value === "true";
+}
+
+function envString(name) {
+  const value = process.env[name]?.trim();
+  return value ? value : null;
+}
+
 function parseArgs(argv) {
   const options = {
     modulePath: null,
-    push: false,
-    commit: true,
-    validate: true,
-    category: null,
-    tags: null,
-    status: null,
-    signKey: null,
-    dryRun: false,
-    skipCheck: false,
+    push: envFlag("PUBLISH_PUSH"),
+    commit: !envFlag("PUBLISH_SKIP_COMMIT"),
+    validate: !envFlag("PUBLISH_SKIP_VALIDATE"),
+    category: envString("PUBLISH_CATEGORY"),
+    tags: envString("PUBLISH_TAGS"),
+    status: envString("PUBLISH_STATUS"),
+    signKey: envString("PUBLISH_SIGN_KEY"),
+    dryRun: envFlag("PUBLISH_DRY_RUN"),
+    skipCheck: envFlag("PUBLISH_SKIP_CHECK"),
   };
 
   for (let i = 0; i < argv.length; i += 1) {
@@ -146,11 +156,15 @@ function parseArgs(argv) {
     else if (arg === "--help" || arg === "-h") {
       console.log(
         [
-          "用法：npm run publish -- <模組 repo 路徑> [--push] [--skip-commit] [--skip-validate] [--skip-check] [--dry-run] [--category 類別] [--tags a,b] [--status official|reviewed|experimental] [--sign-key <ed25519私鑰檔>]",
+          "用法：node scripts/publish-module.mjs <模組 repo 路徑> [--push] [--skip-commit] [--skip-validate] [--skip-check] [--dry-run] [--category 類別] [--tags a,b] [--status official|reviewed|experimental] [--sign-key <ed25519私鑰檔>]",
+          "",
+          "建議用 node 直接執行（部分 npm 版本不會把 --dry-run／--sign-key 等旗標傳進腳本）。",
+          "也可用環境變數傳遞旗標：PUBLISH_SIGN_KEY、PUBLISH_STATUS、PUBLISH_DRY_RUN、PUBLISH_PUSH、PUBLISH_SKIP_COMMIT、PUBLISH_SKIP_VALIDATE、PUBLISH_SKIP_CHECK。",
           "",
           "自動完成：module-check、必要目錄／敏感檔檢查、壓縮 release、zip 內容比對、複製 module.json、更新 index/site、產生 notes.txt、驗證。",
           "  --dry-run       只做檢查與暫存 zip，不寫入 index／release／commit",
           "  --skip-check    跳過 module-check（不建議）",
+          "  --sign-key      作者用自己的 ed25519 私鑰對 release zip 簽章並寫入 signature／publicKey",
         ].join("\n")
       );
       process.exit(0);
@@ -164,7 +178,7 @@ function parseArgs(argv) {
   }
 
   if (!options.modulePath) {
-    fail("請指定模組 repo 路徑，例如：npm run publish -- ..\\selfDirectedLearning");
+    fail("請指定模組 repo 路徑，例如：node scripts/publish-module.mjs ..\\selfDirectedLearning");
   }
   return options;
 }

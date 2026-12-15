@@ -104,11 +104,23 @@ Do not open a public issue with reproducible attack details.
 
 Before merging marketplace changes, make sure every module release passes all checks below.
 
-Run a full preflight without writing anything:
+Run a full preflight without writing anything (use `node` directly when passing flags;
+some npm versions do not forward `--dry-run`／`--sign-key`, or set `PUBLISH_SIGN_KEY`／`PUBLISH_DRY_RUN`):
 
 ```bash
-npm run publish:check -- <module path> [--sign-key <ed25519 key>]
-# or: node scripts/publish-module.mjs <module path> --dry-run --sign-key <key>
+node scripts/publish-module.mjs <module path> --dry-run [--sign-key <ed25519 key>]
+```
+
+Invited authors sign their own `experimental` submission with their own private key:
+
+```bash
+node scripts/publish-module.mjs <module path> --skip-commit --status experimental --sign-key <author key>
+```
+
+After review, a maintainer promotes the status without re-signing or rebuilding (preserves the author signature):
+
+```bash
+node scripts/promote-module.mjs <moduleId> --status reviewed --push
 ```
 
 The preflight now enforces:
@@ -143,8 +155,9 @@ node scripts/test-release-check.mjs
 
 ## Maintainer: required status checks
 
-In GitHub **Settings → Branches**, make `Validate marketplace index / validate` a required
-status check so a broken `index.json` or `releases/*.zip` cannot reach `main`.
+In GitHub **Settings → Branches**, make the `validate` check (workflow
+`Validate marketplace index`) a required status check so a broken `index.json` or
+`releases/*.zip` cannot reach `main`.
 
 ## License
 
